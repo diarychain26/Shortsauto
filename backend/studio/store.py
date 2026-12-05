@@ -54,7 +54,7 @@ def load_template(template_id: str):
             "resolution": [1080, 1920],
             "scene_seconds": 6.4,
             "scene_count": 7,
-            "topbar_title": "아이반",
+            "topbar_title": "Shortsauto",
             "layout": "card3",
         }
     return read_json(path)

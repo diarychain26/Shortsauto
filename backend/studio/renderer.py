@@ -38,7 +38,8 @@ def concat_scenes(scene_mp4s: list[str], out_mp4: str):
     list_txt = os.path.join(os.path.dirname(out_mp4), "concat.txt")
     with open(list_txt, "w", encoding="utf-8") as f:
         for p in scene_mp4s:
-            f.write(f"file '{p.replace("'", "\\'")}'\n")
+            escaped = p.replace("'", "\\'")
+            f.write(f"file '{escaped}'\n")
 
     cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", list_txt, "-c", "copy", out_mp4]
     run(cmd)
