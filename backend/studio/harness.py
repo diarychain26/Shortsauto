@@ -41,7 +41,7 @@ async def run_job(brief: dict):
         aud_path = os.path.join(jdir, f"scene_{idx:02d}.mp3")
         mp4_path = os.path.join(jdir, f"scene_{idx:02d}.mp4")
 
-        make_card_image(s["on_screen_text"], img_path, topbar_title=template.get("topbar_title", "아이반"))
+        make_card_image(s["on_screen_text"], img_path, topbar_title=template.get("topbar_title", "Shortsauto"))
         tts.synth(s["narration"], aud_path)
         render_scene(img_path, aud_path, mp4_path)
         scene_mp4s.append(mp4_path)
